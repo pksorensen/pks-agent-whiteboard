@@ -1,0 +1,97 @@
+{
+  "name": "pks-agent-whiteboard",
+  "displayName": "PKS Agent Whiteboard",
+  "description": "A whiteboard panel for Claude (and other MCP agents) to post images, postits, and drawio diagrams — so your agent can show its work next to your code.",
+  "version": "0.1.0",
+  "publisher": "pks",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pksorensen/pks-agent-whiteboard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pksorensen/pks-agent-whiteboard/issues"
+  },
+  "homepage": "https://github.com/pksorensen/pks-agent-whiteboard#readme",
+  "engines": {
+    "vscode": "^1.95.0",
+    "node": ">=20"
+  },
+  "categories": ["AI", "Visualization", "Other"],
+  "keywords": ["mcp", "claude", "whiteboard", "agent", "vibecoding", "drawio"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "pks-agent-whiteboard",
+          "title": "Whiteboard",
+          "icon": "$(layout-panel)"
+        }
+      ]
+    },
+    "views": {
+      "pks-agent-whiteboard": [
+        {
+          "type": "webview",
+          "id": "pks-agent-whiteboard.boardView",
+          "name": "Agent Whiteboard",
+          "icon": "$(layout-panel)",
+          "contextualTitle": "Agent Whiteboard"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "pks-agent-whiteboard.clear",
+        "title": "Whiteboard: Clear All Cards",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "pks-agent-whiteboard.copyMcpConfig",
+        "title": "Whiteboard: Copy MCP Install Command",
+        "icon": "$(clippy)"
+      },
+      {
+        "command": "pks-agent-whiteboard.showEndpoint",
+        "title": "Whiteboard: Show IPC Endpoint",
+        "icon": "$(info)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "pks-agent-whiteboard.clear",
+          "when": "view == pks-agent-whiteboard.boardView",
+          "group": "navigation"
+        },
+        {
+          "command": "pks-agent-whiteboard.copyMcpConfig",
+          "when": "view == pks-agent-whiteboard.boardView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.mjs",
+    "build:watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p ./ --noEmit",
+    "pretest": "npm run build",
+    "test": "node --test --test-reporter=spec tests/",
+    "package": "vsce package --no-dependencies",
+    "lint:json": "node --check mcp-server/server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.5.4"
+  }
+}
